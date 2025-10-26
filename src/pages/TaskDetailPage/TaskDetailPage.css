@@ -1,0 +1,298 @@
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: var(--bg-color);
+  color: var(--white);
+  font-size: 1.5em;
+}
+
+.task-detail-page {
+  min-height: 100vh;
+  position: relative;
+}
+
+.task-detail-page::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  filter: blur(20px) brightness(0.7);
+  z-index: -1;
+}
+
+.task-detail-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.task-main-info {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.task-text-content {
+  background: rgba(33, 37, 41, 0.95); /* Темный фон вместо белого */
+  backdrop-filter: blur(10px);
+  border-radius: var(--border-radius);
+  padding: 40px;
+  border: 2px solid var(--primary-color);
+  max-height: 80vh;
+  overflow-y: auto;
+  color: var(--text-light); /* Светлый текст */
+}
+
+.task-media-content {
+  background: rgba(33, 37, 41, 0.95); /* Темный фон вместо белого */
+  backdrop-filter: blur(10px);
+  border-radius: var(--border-radius);
+  padding: 30px;
+  border: 2px solid var(--primary-color);
+  height: fit-content;
+  color: var(--text-light); /* Светлый текст */
+}
+
+.task-title {
+  color: var(--white); /* Белый вместо синего */
+  font-size: 2.5em;
+  font-weight: bold;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.task-micro {
+  color: var(--gray-light); /* Светло-серый */
+  font-size: 1.2em;
+  margin-bottom: 30px;
+  font-style: italic;
+  border-left: 4px solid var(--primary-color);
+  padding-left: 15px;
+}
+
+.task-description {
+  color: var(--text-light); /* Светлый текст */
+  line-height: 1.8;
+  font-size: 1.1em;
+}
+
+.description-heading {
+  color: var(--primary-light); /* Светло-синий для заголовков */
+  font-size: 1.8em;
+  margin: 30px 0 15px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--primary-color);
+}
+
+.description-subheading {
+  color: var(--primary-color); /* Основной синий */
+  font-size: 1.4em;
+  margin: 25px 0 12px 0;
+}
+
+.description-subsubheading {
+  color: var(--primary-light); /* Светло-синий */
+  font-size: 1.2em;
+  margin: 20px 0 10px 0;
+}
+
+.task-description p {
+  margin-bottom: 1em;
+  text-align: justify;
+  color: var(--gray-light); /* Светло-серый для обычного текста */
+}
+
+.media-section h3 {
+  color: var(--primary-light); /* Светло-синий */
+  margin-bottom: 20px;
+  font-size: 1.3em;
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 10px;
+}
+
+.file-upload-section {
+  margin-bottom: 50px;
+}
+
+.file-upload {
+    border: 2px dashed var(--primary-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-light);
+    position: relative;
+}
+
+.file-upload.has-media {
+    border: 2px solid var(--primary-light);
+    background: rgba(255, 255, 255, 0.02);
+    padding: 10px 20px;
+}
+
+.file-upload.has-media .upload-text {
+    display: none;
+}
+
+.file-upload:hover {
+  border-color: var(--primary-light);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+}
+
+.replace-media-btn:hover {
+    background: var(--primary-light);
+    transform: translateY(-1px);
+}
+
+.file-upload.has-media .replace-media-btn {
+    display: block;
+}
+
+.media-preview {
+    position: relative;
+    margin-top: 15px;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    border: 2px solid var(--primary-light);
+    display: none;
+}
+
+.media-preview img,
+.media-preview video {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.media-preview video {
+    background: #000;
+}
+
+.remove-media {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(220, 53, 69, 0.9);
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    color: white;
+    font-size: 0.8em;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.remove-media:hover {
+    background: rgba(220, 53, 69, 1);
+    transform: scale(1.1);
+}
+
+.media-info {
+    font-size: 0.8em;
+    color: var(--gray-light);
+    text-align: center;
+    margin-top: 5px;
+}
+
+.admin-controls-panel {
+  background: rgba(33, 37, 41, 0.95); /* Темный фон */
+  backdrop-filter: blur(10px);
+  border-radius: var(--border-radius);
+  padding: 25px;
+  border: 2px solid var(--primary-color);
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.title-input {
+  font-size: 2em;
+  font-weight: bold;
+  margin-bottom: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-light);
+  border: 2px solid var(--primary-color);
+}
+
+.micro-input {
+  font-size: 1.2em;
+  margin-bottom: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-light);
+  border: 2px solid var(--primary-color);
+}
+
+.description-input {
+  font-size: 1.1em;
+  line-height: 1.6;
+  min-height: 500px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-light);
+  border: 2px solid var(--primary-color);
+}
+
+/* Стили для placeholder в полях ввода */
+.form-input::placeholder {
+  color: var(--gray-light);
+  opacity: 0.7;
+}
+
+/* Стили для текста в media-section */
+.media-section {
+  color: var(--text-light);
+}
+
+.file-upload-section label {
+  color: var(--text-light);
+}
+
+@media (max-width: 1024px) {
+  .task-main-info {
+    grid-template-columns: 1fr;
+  }
+  
+  .task-text-content,
+  .task-media-content {
+    padding: 25px;
+  }
+  
+  .task-title {
+    font-size: 2em;
+  }
+}
+
+/* Стили для скроллбара */
+.task-text-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.task-text-content::-webkit-scrollbar-track {
+  background: rgba(0, 71, 132, 0.1);
+  border-radius: 4px;
+}
+
+.task-text-content::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 4px;
+}
+
+.task-text-content::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark);
+}
